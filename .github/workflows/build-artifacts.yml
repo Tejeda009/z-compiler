@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
+      packages: write
       security-events: write
 
     strategy:
