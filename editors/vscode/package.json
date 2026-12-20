@@ -1,0 +1,65 @@
+{
+  "name": "z-lang",
+  "displayName": "Z Language",
+  "description": "Syntax highlighting, snippets, and compile/run commands for the Z programming language.",
+  "version": "0.1.0",
+  "license": "LGPL-2.1",
+  "publisher": "the-big-zed",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/the-big-zed/z-compiler"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "activationEvents": [
+    "onLanguage:z"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "z",
+        "aliases": [
+          "Z",
+          "z"
+        ],
+        "extensions": [
+          ".z"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "z",
+        "scopeName": "source.z",
+        "path": "./syntaxes/z.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "z",
+        "path": "./snippets/z.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "z.compileFile",
+        "title": "Z: Compile current file"
+      },
+      {
+        "command": "z.compileAndRun",
+        "title": "Z: Compile and run current file"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "devDependencies": {}
+}
