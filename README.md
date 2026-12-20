@@ -224,6 +224,12 @@ proc main() {
 See [`examples/`](./examples/) for the rest, including
 [`conditional.z`](./examples/conditional.z) (`if` / `else`).
 
+## Editor support
+
+Syntax highlighting, snippets, and compile/run commands for editors live in
+the [`editors/`](./editors/) folder. A VS Code extension and a Vim syntax file
+are included; see [`editors/README.md`](./editors/README.md) for install steps.
+
 ## Documentation
 Documentation about how the compiler works can be found in the [docs folder](./docs/)
 
