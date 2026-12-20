@@ -1,0 +1,78 @@
+{
+  "Main procedure": {
+    "prefix": "main",
+    "body": [
+      "proc main() {",
+      "\t${0:ret 0}",
+      "}"
+    ],
+    "description": "Entry-point procedure"
+  },
+  "Procedure": {
+    "prefix": "proc",
+    "body": [
+      "proc ${1:name}(${2}) -> ${3:int32} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Function declaration"
+  },
+  "Extern declaration": {
+    "prefix": "extern",
+    "body": "extern ${1:printf}(str | ...) -> int32",
+    "description": "Extern C function declaration"
+  },
+  "Variable": {
+    "prefix": "var",
+    "body": "${1:int32} ${2:name} -> ${3:0}",
+    "description": "Variable declaration with initializer"
+  },
+  "Constant": {
+    "prefix": "cn",
+    "body": "cn ${1:int32} ${2:NAME} -> ${3:0}",
+    "description": "Constant declaration"
+  },
+  "If": {
+    "prefix": "if",
+    "body": [
+      "if (${1:cond}) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "If statement"
+  },
+  "Else if": {
+    "prefix": "eif",
+    "body": [
+      "eif (${1:cond}) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Else-if branch"
+  },
+  "If else": {
+    "prefix": "ifelse",
+    "body": [
+      "if (${1:cond}) {",
+      "\t${2}",
+      "} else {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "If/else statement"
+  },
+  "For loop": {
+    "prefix": "for",
+    "body": [
+      "for (int32 ${1:i} -> 0 | ${1:i} < ${2:n} | ${1:i} + 1) {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "For loop"
+  },
+  "Import": {
+    "prefix": "import",
+    "body": "import ${1:std}",
+    "description": "Module import"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Z",
+  "scopeName": "source.z",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#operators" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.z",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.z",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.z",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.z",
+          "match": "\\\\(n|t|r|\\\\|\"|0)"
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.z",
+      "match": "\\b[0-9]+(\\.[0-9]+)?([eE][0-9]+)?\\b"
+    },
+    "keywords": {
+      "name": "keyword.control.z",
+      "match": "\\b(proc|ret|if|else|eif|for|break|continue|import|extern|cn|mut|struct|alloc|free|true|false)\\b"
+    },
+    "types": {
+      "name": "storage.type.z",
+      "match": "\\b(int32|int64|uint32|uint64|flt32|flt64|bool|str|void|ptr)\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.z",
+      "match": "(->|==|!=|<=|>=|<|>|\\+|-|\\*|/|%|&|\\||\\=|\\.\\.\\.)"
+    }
+  }
+}
