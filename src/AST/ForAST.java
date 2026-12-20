@@ -95,6 +95,7 @@ public final class ForAST extends ExprAST {
 
             builder.emitLabel(bodyLabel);
             builder.enterLoop(incLabel, endLabel);
+            builder.appendLine("call void @llvm.assume(i1 " + condReg + ")");
             final Loop loop;
             try {
                 body.codeGen(builder);

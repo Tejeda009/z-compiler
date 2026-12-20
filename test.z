@@ -13,7 +13,8 @@ proc test2(int32 test | ... int32 vararg) -> void {
 }
 
 proc test3(int32* t) -> void {
-
+    str test -> "test"
+    free(test)
 }
 
 proc test4(int32 count) -> int32 {

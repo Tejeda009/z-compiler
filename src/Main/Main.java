@@ -306,6 +306,27 @@ private static String addTargetDataLayout(final String llvmIR) {
      * @param outputBinaryName name for the final binary file
      * @return a ProcesssBuilder object
      */
+    private static String runtimeObjectPath;
+
+    private static String runtimeObjectPath() {
+        if (runtimeObjectPath != null) {
+            return runtimeObjectPath;
+        }
+        try (InputStream input = CompilerCmd.class.getResourceAsStream("/z_runtime.o")) {
+            if (input == null) {
+                return null;
+            }
+            final Path temp = Files.createTempFile("z_runtime", ".o");
+            Files.copy(input, temp, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            temp.toFile().deleteOnExit();
+            runtimeObjectPath = temp.toAbsolutePath().toString();
+            return runtimeObjectPath;
+        } catch (IOException e) {
+            logger.warn("Could not extract runtime object", e);
+            return null;
+        }
+    }
+
     private static ProcessBuilder createProcessBuilder(String llFilePath, String outputBinaryName, List<String> libPaths, List<String> libFlags, final boolean pgoGenerate, final String pgoUse) {
 
         final List<String> command = new ArrayList<>();
@@ -339,6 +360,10 @@ private static String addTargetDataLayout(final String llvmIR) {
             command.add("-fprofile-use=" + pgoUse);
         }
         command.add(llFilePath);
+        final String runtimeObject = runtimeObjectPath();
+        if (runtimeObject != null) {
+            command.add(runtimeObject);
+        }
         command.add("-o");
         command.add(outputBinaryName);
 

@@ -1,6 +1,6 @@
 # Z benchmark results
 
-Generated on `2026-11-06T16:44:37Z` from commit `b652ccf` (`Merge pull request #230 from the-big-zed/changelog/update`) on branch `performance/allocator-1`.
+Generated on `2026-11-06T19:44:27Z` from commit `74a363b` (`Merge pull request #234 from the-big-zed/changelog/update`) on branch `performance/allocator-2`.
 
 Positive `Z vs C` means Z is faster. The headline uses the fastest run of each binary. The target is a geometric mean of at least 1.20x across the suite.
 
@@ -9,55 +9,55 @@ Positive `Z vs C` means Z is faster. The headline uses the fastest run of each b
 | Metric | Value |
 | --- | ---: |
 | Cases | 18 |
-| Geometric mean speedup (best) | 1.199x |
-| Median case speedup (best) | 1.001x |
-| Geometric mean speedup (median) | 1.171x |
-| Z faster | 14 |
-| C faster | 4 |
+| Geometric mean speedup (best) | 1.222x |
+| Median case speedup (best) | 1.000x |
+| Geometric mean speedup (median) | 1.245x |
+| Z faster | 12 |
+| C faster | 6 |
 | Ties | 0 |
-| Total C best | 5507.960 ms |
-| Total Z best | 5123.906 ms |
-| Highest C RSD | 38.60% (digit_sum) |
-| Highest Z RSD | 32.02% (digit_sum) |
+| Total C best | 4848.249 ms |
+| Total Z best | 4415.417 ms |
+| Highest C RSD | 31.06% (fibonacci) |
+| Highest Z RSD | 34.36% (ptr_accum) |
 
-Run-to-run variance above 5%: `fibonacci`, `digit_sum`. Treat those speedups as indicative and rerun on an idle machine.
+Run-to-run variance above 5%: `fibonacci`, `collatz`, `pi`, `ackermann`, `mandelbrot`, `hash`, `alloc_churn`, `string_concat`, `fib`, `collatz`, `primes`, `digit_sum`, `concat_chain`, `ptr_accum`. Treat those speedups as indicative and rerun on an idle machine.
 
 ## Categories
 
 | Category | Cases | Geometric mean (best) | Geometric mean (median) |
 | --- | ---: | ---: | ---: |
 | alias | 1 | 1.000x | 1.000x |
-| allocation | 1 | 1.977x | 1.942x |
-| calls | 1 | 1.000x | 1.001x |
-| compute | 7 | 1.234x | 1.234x |
-| float | 1 | 0.999x | 1.000x |
-| integer | 4 | 1.029x | 0.933x |
-| memory | 1 | 1.466x | 1.466x |
-| pointers | 1 | 0.919x | 0.918x |
-| strings | 1 | 1.999x | 1.999x |
+| allocation | 1 | 2.009x | 1.982x |
+| calls | 1 | 1.000x | 1.000x |
+| compute | 7 | 1.282x | 1.345x |
+| float | 1 | 1.000x | 1.000x |
+| integer | 4 | 1.029x | 1.029x |
+| memory | 1 | 1.438x | 1.466x |
+| pointers | 1 | 1.000x | 1.000x |
+| strings | 1 | 2.011x | 1.981x |
 
 ## Results
 
 | Benchmark | Category | C best (ms) | Z best (ms) | Z vs C | C median (ms) | Z median (ms) | C RSD | Z RSD |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| fibonacci | compute | 365.332 | 214.722 | +41.2% | 365.511 | 214.737 | 7.53% | 0.08% |
-| collatz | compute | 214.907 | 214.742 | +0.1% | 214.958 | 214.842 | 0.04% | 0.03% |
-| pi | compute | 164.647 | 64.201 | +61.0% | 164.728 | 64.454 | 0.20% | 0.46% |
-| primes | compute | 616.602 | 615.846 | +0.1% | 616.673 | 616.377 | 0.14% | 0.09% |
-| ackermann | compute | 64.377 | 64.477 | -0.2% | 64.805 | 64.573 | 0.58% | 0.29% |
-| mandelbrot | compute | 114.575 | 114.433 | +0.1% | 114.655 | 114.611 | 0.06% | 0.11% |
-| hash | compute | 214.883 | 215.257 | -0.2% | 215.006 | 215.504 | 0.10% | 0.07% |
-| alias | alias | 114.650 | 114.620 | +0.0% | 114.660 | 114.637 | 0.15% | 0.07% |
-| alloc_churn | allocation | 32.249 | 16.316 | +49.4% | 32.292 | 16.630 | 0.31% | 1.26% |
-| string_concat | strings | 32.112 | 16.064 | +50.0% | 32.132 | 16.073 | 0.45% | 0.68% |
-| fib | calls | 515.970 | 515.744 | +0.0% | 516.064 | 515.793 | 0.03% | 0.04% |
-| collatz | integer | 214.816 | 214.618 | +0.1% | 214.841 | 214.619 | 0.02% | 0.06% |
-| gcd_sum | integer | 365.261 | 365.240 | +0.0% | 365.634 | 365.602 | 0.07% | 0.06% |
-| primes | integer | 615.802 | 615.530 | +0.0% | 666.111 | 615.911 | 4.50% | 0.05% |
-| digit_sum | integer | 465.292 | 415.400 | +10.7% | 466.057 | 667.350 | 38.60% | 32.02% |
-| monte_carlo | float | 515.352 | 515.612 | -0.1% | 515.647 | 515.667 | 0.06% | 0.07% |
-| concat_chain | memory | 315.128 | 214.943 | +31.8% | 315.257 | 215.050 | 0.12% | 0.08% |
-| ptr_accum | pointers | 566.004 | 616.139 | -8.9% | 566.050 | 616.481 | 0.03% | 4.57% |
+| fibonacci | compute | 365.090 | 214.579 | +41.2% | 516.473 | 215.465 | 31.06% | 26.58% |
+| collatz | compute | 214.632 | 214.537 | +0.0% | 415.555 | 415.546 | 21.23% | 19.44% |
+| pi | compute | 164.344 | 64.138 | +61.0% | 164.769 | 64.602 | 0.19% | 7.79% |
+| primes | compute | 615.045 | 615.295 | -0.0% | 615.899 | 615.822 | 0.06% | 0.06% |
+| ackermann | compute | 64.160 | 64.160 | +0.0% | 64.573 | 64.553 | 14.86% | 21.68% |
+| mandelbrot | compute | 114.172 | 114.182 | -0.0% | 214.913 | 164.821 | 26.40% | 16.38% |
+| hash | compute | 214.563 | 164.499 | +23.3% | 214.913 | 214.842 | 0.11% | 8.13% |
+| alias | alias | 114.310 | 114.266 | +0.0% | 114.655 | 114.616 | 0.20% | 0.20% |
+| alloc_churn | allocation | 31.982 | 15.919 | +50.2% | 32.405 | 16.347 | 9.82% | 28.85% |
+| string_concat | strings | 32.002 | 15.917 | +50.3% | 32.397 | 16.351 | 10.22% | 1.71% |
+| fib | calls | 514.921 | 514.795 | +0.0% | 916.868 | 917.136 | 29.59% | 28.93% |
+| collatz | integer | 214.489 | 214.498 | -0.0% | 214.897 | 214.843 | 11.94% | 10.34% |
+| gcd_sum | integer | 364.666 | 364.695 | -0.0% | 365.135 | 365.154 | 3.63% | 4.64% |
+| primes | integer | 615.181 | 615.301 | -0.0% | 615.949 | 615.848 | 28.52% | 28.31% |
+| digit_sum | integer | 464.759 | 414.659 | +10.8% | 465.610 | 415.565 | 29.90% | 33.49% |
+| monte_carlo | float | 264.517 | 264.632 | -0.0% | 265.065 | 265.018 | 4.47% | 4.57% |
+| concat_chain | memory | 164.268 | 114.263 | +30.4% | 315.120 | 214.901 | 30.92% | 30.01% |
+| ptr_accum | pointers | 315.147 | 315.081 | +0.0% | 315.815 | 315.858 | 29.70% | 34.36% |
 
 `best` is the fastest timed run and is the headline comparison. `median` and RSD show how stable the sample is.
 
@@ -66,8 +66,8 @@ Run-to-run variance above 5%: `fibonacci`, `digit_sum`. Treat those speedups as 
 - C flags: `-O3 -march=native -flto -funroll-loops -mtune=native -std=c17 -fno-builtin`.
 - Z pipeline: `opt -O3 -mcpu=native; clang -O3 -flto -march=native -funroll-loops -mtune=native`.
 - Warmup runs per binary: 1.
-- Timed runs per binary: 3.
-- Pinning: CPU 3.
+- Timed runs per binary: 100.
+- Pinning: CPU 7.
 - Statistics: best-of-N and median wall-clock time, plus relative standard deviation; interleaved execution.
 - Correctness: both binaries must exit successfully and print the same result before timing.
 
@@ -81,7 +81,7 @@ Run-to-run variance above 5%: `fibonacci`, `digit_sum`. Treat those speedups as 
 | Cores | 12 |
 | Affinity | [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] |
 | CPU governor | performance |
-| Load average | [3.16, 2.31, 2.31] |
+| Load average | [1.75, 2.04, 2.49] |
 | Clang | Debian clang version 21.1.8 (13) |
 | opt | Debian LLVM version 21.1.8 |
 | Java | openjdk version "25.0.5" 2026-10-20 |
@@ -90,5 +90,5 @@ Run-to-run variance above 5%: `fibonacci`, `digit_sum`. Treat those speedups as 
 ## Reproduce
 
 ```sh
-python3 benchmarks/bench.py --runs 3 --warmup 1
+python3 benchmarks/bench.py --runs 100 --warmup 1
 ```

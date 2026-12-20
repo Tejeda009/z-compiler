@@ -75,6 +75,12 @@
             <resource>
                 <directory>${project.basedir}/stdlib</directory>
             </resource>
+            <resource>
+                <directory>${project.build.directory}</directory>
+                <includes>
+                    <include>z_runtime.o</include>
+                </includes>
+            </resource>
         </resources>
 
         <plugins>
@@ -125,6 +131,33 @@
                 <configuration>
                     <generateBackupPoms>false</generateBackupPoms>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>compile-allocator</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>clang</executable>
+                            <arguments>
+                                <argument>-c</argument>
+                                <argument>-O3</argument>
+                                <argument>-flto</argument>
+                                <argument>-march=native</argument>
+                                <argument>-fno-exceptions</argument>
+                                <argument>${project.basedir}/runtime/allocator.c</argument>
+                                <argument>-o</argument>
+                                <argument>${project.build.directory}/z_runtime.o</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
