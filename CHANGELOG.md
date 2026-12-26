@@ -2,6 +2,49 @@
 
 All notable changes to Z-Compiler are documented in this file.
 
+## [unreleased]
+
+### Features
+
+- Add write permissions for packages in workflow
+- Add write permission for packages in release workflow
+- Added uml
+
+### Bug Fixes
+
+- Fix: make repos with extensions for IDEs (#88)
+
+### CI/CD & Build
+
+- Ci: bump peter-evans/create-pull-request
+- Ci: bump peter-evans/create-pull-request
+
+### Maintenance
+
+- Deps: bump ch.qos.logback:logback-classic
+- Deps: bump the maven-minor-and-patch group with 3 updates
+- Deps: bump the maven-minor-and-patch group with 3 updates
+- Deps: bump the maven-minor-and-patch group with 2 updates
+- Deps: bump the maven-minor-and-patch group with 3 updates
+- Deps: bump org.codehaus.mojo:versions-maven-plugin
+
+### Other Changes
+
+- Bench: update benchmark results
+- Bench: update benchmark results
+- Bench: update benchmark results
+- Bench: update benchmark results
+- Bench: update benchmark results
+- Bench: update benchmark results
+- Bench: update benchmark results
+- Use CHANGELOG_TOKEN for pull request creation
+
+## [0.0.4] - 2026-11-09
+
+### Documentation
+
+- Docs: update changelog for main
+
 ## [0.0.17-rc.1] - 2026-11-09
 
 ### Tests
