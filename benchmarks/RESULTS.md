@@ -1,6 +1,6 @@
 # Z benchmark results
 
-Generated on `2026-12-14T20:30:54Z` from commit `f6a1f48` (`Merge pull request #252 from the-big-zed/dependabot/maven/maven-minor-and-patch-601db5ca44`) on branch `main`.
+Generated on `2026-12-26T11:01:00Z` from commit `a3ee20e` (`Merge pull request #261 from Tejeda009/changelog/update`) on branch `main`.
 
 Positive `Z vs C` means Z is faster. The headline uses the fastest run of each binary. The target is a geometric mean of at least 1.20x across the suite.
 
@@ -12,52 +12,52 @@ Positive `Z vs C` means Z is faster. The headline uses the fastest run of each b
 | Geometric mean speedup (best) | 1.211x |
 | Median case speedup (best) | 1.000x |
 | Geometric mean speedup (median) | 1.210x |
-| Z faster | 8 |
-| C faster | 10 |
+| Z faster | 9 |
+| C faster | 9 |
 | Ties | 0 |
-| Total C best | 3693.680 ms |
-| Total Z best | 3503.296 ms |
-| Highest C RSD | 35.19% (string_concat) |
-| Highest Z RSD | 29.59% (string_concat) |
+| Total C best | 3693.809 ms |
+| Total Z best | 3503.380 ms |
+| Highest C RSD | 28.99% (string_concat) |
+| Highest Z RSD | 7.25% (ptr_accum) |
 
-Run-to-run variance above 5%: `string_concat`. Treat those speedups as indicative and rerun on an idle machine.
+Run-to-run variance above 5%: `string_concat`, `ptr_accum`. Treat those speedups as indicative and rerun on an idle machine.
 
 ## Categories
 
 | Category | Cases | Geometric mean (best) | Geometric mean (median) |
 | --- | ---: | ---: | ---: |
-| alias | 1 | 1.000x | 1.000x |
-| allocation | 1 | 4.217x | 4.158x |
+| alias | 1 | 1.001x | 1.000x |
+| allocation | 1 | 4.220x | 4.132x |
 | calls | 1 | 1.000x | 1.000x |
 | compute | 7 | 1.086x | 1.086x |
 | float | 1 | 0.841x | 0.841x |
 | integer | 4 | 0.972x | 0.972x |
-| memory | 1 | 1.878x | 1.877x |
+| memory | 1 | 1.877x | 1.877x |
 | pointers | 1 | 1.467x | 1.467x |
-| strings | 1 | 2.026x | 2.028x |
+| strings | 1 | 2.033x | 2.027x |
 
 ## Results
 
 | Benchmark | Category | C best (ms) | Z best (ms) | Z vs C | C median (ms) | Z median (ms) | C RSD | Z RSD |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| fibonacci | compute | 164.273 | 164.286 | -0.0% | 164.331 | 164.327 | 0.02% | 0.01% |
-| collatz | compute | 264.469 | 264.480 | -0.0% | 264.575 | 264.562 | 0.02% | 0.01% |
-| pi | compute | 114.117 | 64.028 | +43.9% | 114.159 | 64.093 | 0.03% | 0.06% |
-| primes | compute | 214.363 | 214.400 | -0.0% | 214.425 | 214.476 | 0.01% | 0.02% |
-| ackermann | compute | 64.030 | 64.024 | +0.0% | 64.076 | 64.060 | 0.07% | 0.07% |
-| mandelbrot | compute | 114.123 | 114.127 | -0.0% | 114.177 | 114.191 | 0.02% | 0.03% |
-| hash | compute | 214.352 | 214.357 | -0.0% | 214.398 | 214.394 | 0.01% | 0.02% |
-| alias | alias | 63.986 | 63.997 | -0.0% | 64.009 | 64.025 | 0.02% | 0.02% |
-| alloc_churn | allocation | 31.681 | 7.513 | +76.3% | 31.717 | 7.628 | 0.14% | 0.76% |
-| string_concat | strings | 31.798 | 15.694 | +50.6% | 31.926 | 15.739 | 35.19% | 29.59% |
-| fib | calls | 414.725 | 414.736 | -0.0% | 414.774 | 414.807 | 0.03% | 0.02% |
-| collatz | integer | 264.484 | 264.493 | -0.0% | 264.577 | 264.568 | 0.02% | 0.02% |
-| gcd_sum | integer | 314.646 | 314.629 | +0.0% | 314.681 | 314.676 | 0.01% | 0.02% |
-| primes | integer | 214.372 | 214.358 | +0.0% | 214.443 | 214.464 | 0.02% | 0.02% |
-| digit_sum | integer | 414.747 | 464.948 | -12.1% | 414.919 | 465.022 | 0.02% | 0.01% |
-| monte_carlo | float | 264.521 | 314.642 | -18.9% | 264.556 | 314.679 | 0.01% | 0.01% |
-| concat_chain | memory | 214.389 | 114.177 | +46.7% | 214.455 | 114.241 | 0.02% | 0.03% |
-| ptr_accum | pointers | 314.604 | 214.408 | +31.8% | 314.663 | 214.436 | 0.01% | 0.01% |
+| fibonacci | compute | 164.257 | 164.285 | -0.0% | 164.338 | 164.314 | 0.03% | 0.04% |
+| collatz | compute | 264.521 | 264.528 | -0.0% | 264.643 | 264.644 | 0.02% | 0.02% |
+| pi | compute | 114.153 | 64.075 | +43.9% | 114.201 | 64.138 | 0.03% | 0.05% |
+| primes | compute | 214.438 | 214.429 | +0.0% | 214.511 | 214.505 | 0.02% | 0.03% |
+| ackermann | compute | 63.993 | 64.041 | -0.1% | 64.075 | 64.089 | 0.05% | 0.03% |
+| mandelbrot | compute | 114.259 | 114.241 | +0.0% | 114.287 | 114.274 | 0.02% | 0.05% |
+| hash | compute | 214.340 | 214.344 | -0.0% | 214.424 | 214.438 | 0.03% | 0.02% |
+| alias | alias | 64.029 | 63.996 | +0.1% | 64.073 | 64.053 | 0.03% | 0.04% |
+| alloc_churn | allocation | 31.686 | 7.509 | +76.3% | 31.763 | 7.688 | 0.18% | 1.24% |
+| string_concat | strings | 31.714 | 15.602 | +50.8% | 31.784 | 15.682 | 28.99% | 0.27% |
+| fib | calls | 414.763 | 414.728 | +0.0% | 414.867 | 414.808 | 0.04% | 0.02% |
+| collatz | integer | 264.460 | 264.482 | -0.0% | 264.592 | 264.566 | 0.03% | 0.02% |
+| gcd_sum | integer | 314.466 | 314.581 | -0.0% | 314.606 | 314.617 | 0.02% | 0.01% |
+| primes | integer | 214.326 | 214.390 | -0.0% | 214.418 | 214.414 | 0.01% | 0.01% |
+| digit_sum | integer | 414.773 | 464.831 | -12.1% | 414.801 | 464.866 | 0.02% | 3.38% |
+| monte_carlo | float | 264.552 | 314.652 | -18.9% | 264.620 | 314.705 | 0.01% | 0.01% |
+| concat_chain | memory | 214.422 | 114.227 | +46.7% | 214.503 | 114.299 | 0.02% | 0.03% |
+| ptr_accum | pointers | 314.658 | 214.438 | +31.9% | 314.767 | 214.494 | 4.95% | 7.25% |
 
 `best` is the fastest timed run and is the headline comparison. `median` and RSD show how stable the sample is.
 
@@ -76,12 +76,12 @@ Run-to-run variance above 5%: `string_concat`. Treat those speedups as indicativ
 | Field | Value |
 | --- | --- |
 | OS | Ubuntu 26.04.1 LTS |
-| Kernel | 7.0.0-1020-azure |
+| Kernel | 7.0.0-1024-azure |
 | CPU | AMD EPYC 9V74 80-Core Processor |
 | Cores | 4 |
 | Affinity | [0, 1, 2, 3] |
 | CPU governor | unavailable |
-| Load average | [0.97, 0.43, 0.17] |
+| Load average | [1.02, 0.51, 0.2] |
 | Clang | Ubuntu clang version 22.1.2 (1ubuntu1) |
 | opt | Ubuntu LLVM version 22.1.2 |
 | Java | openjdk version "21.0.13.1" 2026-11-17 LTS |
